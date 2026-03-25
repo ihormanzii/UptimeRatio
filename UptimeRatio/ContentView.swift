@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Foundation
 
 @MainActor
 @Observable
@@ -33,11 +34,28 @@ final class SessionUptimeModel {
     }
 
     private func updateUptime() {
-        let elapsedSeconds = max(0, Int(ProcessInfo.processInfo.systemUptime))
+        let elapsedSeconds = max(0, Int(realBootElapsedTime()))
         let days = elapsedSeconds / 86_400
         let hours = (elapsedSeconds % 86_400) / 3_600
         let minutes = (elapsedSeconds % 3_600) / 60
 
         uptimeText = "\(days)d\(hours)h\(minutes)m"
+    }
+
+    private func realBootElapsedTime() -> TimeInterval {
+        var bootTime = timeval()
+        var size = MemoryLayout<timeval>.stride
+
+        let result = withUnsafeMutablePointer(to: &bootTime) { bootTimePointer in
+            bootTimePointer.withMemoryRebound(to: CChar.self, capacity: size) {
+                sysctlbyname("kern.boottime", $0, &size, nil, 0)
+            }
+        }
+
+        guard result == 0 else {
+            return ProcessInfo.processInfo.systemUptime
+        }
+
+        return Date().timeIntervalSince1970 - TimeInterval(bootTime.tv_sec)
     }
 }
