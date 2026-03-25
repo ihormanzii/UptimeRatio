@@ -16,11 +16,12 @@ UptimeRatio is a lightweight macOS menu bar app that shows the current session u
 The app runs as an accessory app, so it does not appear as a regular Dock-based windowed application.
 
 - `UptimeRatio/UptimeRatioApp.swift`
-  - Creates the menu bar status item with `NSStatusItem`
-  - Attaches the app menu and About window
+  - Starts the app as a status bar utility
+  - Creates the `NSStatusItem`, menu, and custom About window
 - `UptimeRatio/ContentView.swift`
   - Contains `SessionUptimeModel`
   - Resolves session uptime from the current console user and `utmpx`
+  - Falls back to system uptime when needed
   - Refreshes the displayed value on a timer
 
 The displayed format is:
@@ -31,7 +32,7 @@ The displayed format is:
 
 ## Requirements
 
-- macOS
+- macOS 15.6+
 - Xcode 16+
 - SwiftUI + AppKit
 
@@ -47,6 +48,22 @@ The displayed format is:
 - Select `About UptimeRatio` to open the About window.
 - Select `Quit` to exit the app.
 
+## About Window
+
+The About window includes:
+
+- App name and short description
+- Current app version from the bundle
+- Author name
+- GitHub repository link
+- License and copyright information
+
 ## License
 
-MIT License. See [LICENSE](/Users/ihormanzii/Developer/UptimeRatio/LICENSE).
+MIT License. See [LICENSE](LICENSE).
+
+## Author
+
+Ihor Manzii
+
+GitHub: https://github.com/ihormanzii/UptimeRatio
