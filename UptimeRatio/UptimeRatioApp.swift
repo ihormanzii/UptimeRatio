@@ -53,16 +53,26 @@ final class StatusBarController {
 
     private func makeMenu() -> NSMenu {
         let menu = NSMenu()
+        let userItem = NSMenuItem(title: currentUserName, action: nil, keyEquivalent: "")
         let aboutItem = NSMenuItem(title: "About UptimeRatio", action: #selector(showAbout), keyEquivalent: "")
         let quitItem = NSMenuItem(title: "Quit", action: #selector(quit), keyEquivalent: "q")
 
+        userItem.isEnabled = false
         aboutItem.target = self
         quitItem.target = self
 
+        menu.addItem(userItem)
+        menu.addItem(.separator())
         menu.addItem(aboutItem)
         menu.addItem(.separator())
         menu.addItem(quitItem)
         return menu
+    }
+
+    private var currentUserName: String {
+        let fullUserName = NSFullUserName()
+        let userName = NSUserName()
+        return fullUserName + " (\(userName))"
     }
 
     @objc private func showAbout() {
