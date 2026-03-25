@@ -2,7 +2,9 @@
 .DS_Store
 
 xcuserdata/
-
+UptimeRatio.xcodeproj/xcuserdata
+UptimeRatio.xcodeproj/project.xcworkspace/xcshareddata
+UptimeRatio.xcodeproj/project.xcworkspace/xcuserdata
 ## App packaging
 *.ipa
 *.dSYM.zip
